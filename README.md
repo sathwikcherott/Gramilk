@@ -1,17 +1,23 @@
-# Gramilk
+<p align="center"><img src="public/icons/gramilk-128.png" alt="" width="72"></p>
+<h1 align="center">Gramilk</h1>
+<p align="center"><strong>AI proofreading where you write</strong><br>Review grammar fixes in the text box, using your choice of AI provider.</p>
+<p align="center">
+  <a href="https://raw.githubusercontent.com/sathwikcherott/Gramilk/main/downloads/gramilk-v0.1.0.zip"><strong>Download v0.1.0 for Edge</strong></a> ·
+  <a href="#quick-start">Install</a> · <a href="#choose-an-ai-provider">Providers</a> ·
+  <a href="#correction-history-and-device-sync">Device sync</a>
+</p>
 
-Gramilk is an AI proofreading extension for Microsoft Edge. It checks the text field you’re writing in, underlines individual suggestions, and lets you review changes before applying them. It connects to a provider you configure, such as OmniRoute, Ollama, or OpenRouter.
-
-**[Download Gramilk v0.1.0 for Edge](https://raw.githubusercontent.com/sathwikcherott/Gramilk/main/downloads/gramilk-v0.1.0.zip)** · [SHA-256 checksum](downloads/gramilk-v0.1.0.zip.sha256)
+<p align="center"><img src="docs/images/correction-preview.png" alt="Gramilk underlines “has” in a sample draft and previews “have” in a correction card beside the text." width="900"></p>
+<p align="center"><sub>Gramilk in Edge, shown with a sample draft and a simulated provider.</sub></p>
 
 ## Quick start
 
-1. Download and extract the ZIP.
-2. In desktop Edge, open `edge://extensions` and enable **Developer mode**.
-3. Select **Load unpacked**. Choose the extracted folder that directly contains `manifest.json`.
-4. Open **Gramilk → Settings → All Settings** from the toolbar popup. Choose a provider, enter its API base URL and model ID, and add an API key if the provider requires one.
-5. Click **Test connection**, then **Save settings**. Refresh any webpage that was already open before installation.
-6. Type a sentence into a regular text box. After a short pause, Gramilk checks it. If it finds an issue, click an underline or use the review card beside the text box.
+| Step | What to do |
+| --- | --- |
+| **1 · Download** | Extract the [ZIP](https://raw.githubusercontent.com/sathwikcherott/Gramilk/main/downloads/gramilk-v0.1.0.zip). The [SHA-256 checksum](downloads/gramilk-v0.1.0.zip.sha256) is available for verification. |
+| **2 · Install** | In desktop Edge, open `edge://extensions` → **Developer mode** → **Load unpacked**. Select the folder that directly contains `manifest.json`. |
+| **3 · Connect** | Open **Gramilk → Settings → All Settings**. Enter the provider URL, model ID, and any required API key. Click **Test connection**, then **Save settings**. |
+| **4 · Try it** | Refresh any open webpage. Type a sentence in a text box and pause briefly. Click a red underline if a suggestion appears. |
 
 This GitHub build installs as an unpacked extension. To update it, extract a newer package over the same installation folder, click **Reload** in `edge://extensions`, and refresh open webpages. Keep the same folder path to retain the unpacked extension ID and its settings.
 
@@ -32,6 +38,14 @@ Gramilk doesn’t bundle a model or run an AI server. A local server must be run
 
 ## How to use Gramilk
 
+```mermaid
+flowchart LR
+    A["Type in a field"] --> B["Pause for a check"]
+    B --> C["Click a red underline"]
+    C --> D["Review the preview"]
+    D --> E["Accept or type the fix"]
+```
+
 | Feature | How it works |
 | --- | --- |
 | Inline review | Red wavy underlines identify suggested changes. Click an underline to jump to it. The card shows the original wording and a corrected preview. |
@@ -44,7 +58,9 @@ Gramilk doesn’t bundle a model or run an AI server. A local server must be run
 
 ## Correction history and device sync
 
-The gear popup shows **words corrected on this page** and **in total**. The counter includes accepted suggestions and matching manual corrections. Dismissed suggestions and punctuation-only changes don’t increase it. **All Settings → Correction history** shows up to 30 days with activity. The history records dates and counts, with no original or corrected text and no page URLs.
+<p align="center"><img src="docs/images/quick-settings.png" alt="Gramilk quick settings shows words corrected on this page and in total, a site toggle, and writing language preferences." width="390"></p>
+
+The gear popup shows **words corrected on this page** and **in total**, along with language and site controls. The counter includes accepted suggestions and matching manual corrections. Dismissed suggestions and punctuation-only changes don’t increase it. **All Settings → Correction history** shows up to 30 days with activity. The history records dates and counts, with no original or corrected text and no page URLs.
 
 Device sync is optional and off by default:
 
@@ -60,6 +76,14 @@ Device sync is optional and off by default:
 Gramilk saves records per device so combined counts can be added without counting the local device twice. Edge handles transfer and timing. A separate Gramilk account isn’t required. Turning off Device sync stops future sync on that device and retains its local data. Sync merging was tested with a simulated second device. Live transfer between two signed-in devices is still unverified.
 
 ## Privacy and browser access
+
+```mermaid
+flowchart TD
+    A["Focused text field"] --> B["Gramilk in Edge"]
+    B <-->|"Text and suggestions"| C["Your configured AI provider"]
+    B -->|"If Device sync is on"| D["Edge Sync"]
+    D <-->|"Preferences, glossary and counts"| E["Your other Edge installation"]
+```
 
 - Gramilk checks the **focused, supported editor** after about 1.1 seconds without typing. Password, email, telephone, numeric, payment, and one-time-code inputs are skipped. It also skips a conservative set of banking and payment hostnames. Use the site toggle when you want checking paused.
 - The extension needs access to ordinary webpages to draw underlines and show its review card. Built-in provider access covers localhost and OpenRouter. Custom servers use an optional host permission requested when you save or test them.
