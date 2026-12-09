@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gramilk Settings</title>
+  <link rel="stylesheet" href="/src/settings/style.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="brand">
+      <img class="brand-mark" src="/icons/gramilk-48.png" alt="" width="29" height="29" />
+      <span>Gramilk</span>
+    </header>
+
+    <main>
+      <h1>Settings</h1>
+      <p class="intro">Choose which AI provider checks your writing.</p>
+
+      <form id="settings-form" class="settings-card">
+        <section class="section" aria-labelledby="connection-title">
+          <h2 id="connection-title">AI connection</h2>
+          <div class="fields">
+            <label for="provider">Provider</label>
+            <select id="provider" name="provider">
+              <option value="omniroute">OmniRoute (local)</option>
+              <option value="openrouter">OpenRouter (free models only)</option>
+              <option value="ollama">Ollama (local)</option>
+              <option value="custom">Custom OpenAI-compatible</option>
+            </select>
+
+            <label for="endpoint">Endpoint</label>
+            <input id="endpoint" name="endpoint" type="url" required spellcheck="false" />
+
+            <label for="model">Model ID</label>
+            <input id="model" name="model" required spellcheck="false" placeholder="Enter a model ID" aria-describedby="model-note" />
+            <p class="hint" id="model-note">For OpenRouter, use a model ID ending in <code>:free</code>.</p>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="privacy-title">
+          <h2 id="privacy-title">Access &amp; privacy</h2>
+          <div class="fields">
+            <label for="api-key">API key <span class="label-note">Stored locally</span></label>
+            <input id="api-key" name="apiKey" type="password" autocomplete="off" placeholder="If required by your provider" />
+
+            <label class="consent" for="cloud-consent">
+              <input id="cloud-consent" name="cloudConsent" type="checkbox" aria-describedby="cloud-note" />
+              <span>Allow cloud providers to check my writing</span>
+            </label>
+            <p class="hint consent-note" id="cloud-note">With OpenRouter or any remote endpoint, checked text leaves your browser.</p>
+          </div>
+        </section>
+
+        <footer class="form-footer">
+          <div class="actions">
+            <button type="button" id="test">Test connection</button>
+            <button type="submit" class="primary">Save settings</button>
+          </div>
+          <p id="result" role="status"></p>
+        </footer>
+      </form>
+
+      <section class="settings-card separate-card section" aria-labelledby="sync-title">
+        <h2 id="sync-title">Device sync</h2>
+        <p class="hint">Sign in to Edge with the same Microsoft account and turn on browser sync on each device. Use the same Gramilk listing on each device, then enable sync here.</p>
+        <label class="consent sync-toggle" for="device-sync">
+          <input id="device-sync" type="checkbox" disabled aria-describedby="sync-description" />
+          <span>Sync Gramilk on this device</span>
+        </label>
+        <p id="sync-description" class="hint consent-note">Shares writing preferences, glossary entries, and correction counts. API keys, site permissions, and checked text stay out of sync.</p>
+        <div class="sync-actions">
+          <p id="sync-message" class="hint" role="status">Loading…</p>
+          <button id="sync-now" type="button" disabled>Sync now</button>
+        </div>
+      </section>
+
+      <section class="settings-card separate-card section" aria-labelledby="history-title">
+        <h2 id="history-title">Correction history</h2>
+        <div class="history-total"><strong id="history-total">—</strong> words corrected in total</div>
+        <p class="hint">Shows daily counts from this device and any devices you sync. Corrected text and page URLs are never included in the history.</p>
+        <ul id="history-days" class="history-days" aria-label="Recent daily counts"></ul>
+        <p id="history-message" class="hint" role="status"></p>
+      </section>
+
+      <form id="glossary-form" class="settings-card separate-card section" aria-labelledby="glossary-title">
+        <h2 id="glossary-title">My glossary</h2>
+        <p class="hint" id="glossary-hint">Save your own acronyms and terms. Enter one per line as <code>term = definition</code>.</p>
+        <label for="glossary">Terms and definitions</label>
+        <textarea id="glossary" rows="5" aria-describedby="glossary-hint" maxlength="68000" placeholder="Example: ETA = Estimated time of arrival"></textarea>
+        <div class="actions glossary-actions"><button class="primary" type="submit">Save glossary</button></div>
+        <p id="glossary-result" class="hint" role="status"></p>
+      </form>
+    </main>
+  </div>
+  <script type="module" src="/src/settings/index.ts"></script>
+</body>
+</html>
