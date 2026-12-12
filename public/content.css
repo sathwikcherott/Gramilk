@@ -1,11 +1,10 @@
 ::highlight(writing-assistant-errors){text-decoration:underline wavy #d31e46 2px;text-decoration-skip-ink:none}
 .wa-inline-underline{position:fixed;z-index:2147483645;pointer-events:none;height:4px;background:conic-gradient(from 135deg at 50% 0,#d31e46 90deg,transparent 0) 0 0/6px 4px repeat-x}
-.wa-badge{position:fixed;z-index:2147483646;display:flex;align-items:center;gap:6px;border:1px solid #d9deea;border-radius:999px;padding:6px 8px;background:#fff;color:#243049;box-shadow:0 2px 9px #19233c24;font:600 12px/1 system-ui,-apple-system,sans-serif;cursor:pointer}
-.wa-badge-mark{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#5b4bdb;color:#fff;font-size:13px}
+.wa-badge{position:fixed;z-index:2147483646;display:flex;align-items:center;justify-content:center;border:1px solid #d9deea;border-radius:999px;padding:3px;background:#fff;color:#243049;box-shadow:0 2px 9px #19233c24;font:600 12px/1 system-ui,-apple-system,sans-serif;cursor:grab;touch-action:none;user-select:none}
+.wa-badge-mark{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#5b4bdb;color:#fff;font-size:11px}
 .wa-badge-mark img,.wa-review-logo img{display:block;width:100%;height:100%;object-fit:contain}
-.wa-badge{cursor:grab;touch-action:none;user-select:none}
 .wa-badge.wa-dragging{cursor:grabbing}
-.wa-badge-count{display:grid;place-items:center;min-width:18px;height:18px;border-radius:9px;background:#d9305e;color:#fff}
+.wa-badge-dot{position:absolute;top:-2px;right:-2px;width:8px;height:8px;border-radius:50%;background:#d9305e;border:1.5px solid #fff;box-sizing:border-box;pointer-events:none}
 .wa-review{position:fixed;z-index:2147483647;width:min(390px,calc(100vw - 24px));overflow:hidden;border:1px solid #d8dce6;border-radius:13px;background:#fff;color:#20252f;box-shadow:0 12px 32px #18213b2e;font:14px/1.4 system-ui,-apple-system,sans-serif}
 .wa-review-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #e4e7ee}
 .wa-preview{margin:-12px 0 16px;padding:9px 11px;border-radius:7px;background:#f3f1ff;color:#283047;white-space:pre-wrap;overflow-wrap:anywhere}

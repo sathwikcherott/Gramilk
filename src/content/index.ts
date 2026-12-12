@@ -9,7 +9,7 @@ import type { CorrectionScore } from "../shared/correction-score";
 import type { Language, WritingPreferences } from "../shared/writing-preferences";
 
 type SupportedEditor = HTMLInputElement | HTMLTextAreaElement | HTMLElement;
-type EditorState = { editor: SupportedEditor; snapshot: string; suggestions: Suggestion[]; selected: number; request: number; status?: string; error?: boolean; timer?: number; badge?: HTMLButtonElement; panel?: HTMLElement; settingsOpen?: boolean; suppressAutoOpen?: boolean };
+type EditorState = { editor: SupportedEditor; snapshot: string; suggestions: Suggestion[]; selected: number; request: number; status?: string; error?: boolean; timer?: number; badge?: HTMLButtonElement; panel?: HTMLElement; settingsOpen?: boolean };
 let state: EditorState | null = null;
 let applying = false;
 let dockSide: "left" | "right" = "right";
@@ -182,9 +182,10 @@ function render(current: EditorState): void {
     badge.type = "button";
     badge.className = "wa-badge";
     const mark = brandMark("wa-badge-mark");
-    const count = document.createElement("span");
-    count.className = "wa-badge-count";
-    badge.append(mark, count);
+    const dot = document.createElement("span");
+    dot.className = "wa-badge-dot";
+    dot.setAttribute("aria-hidden", "true");
+    badge.append(mark, dot);
     badge.addEventListener("mousedown", (event) => event.preventDefault());
     enableDockDragging(badge, current);
     badge.addEventListener("keydown", (event) => {
@@ -200,11 +201,10 @@ function render(current: EditorState): void {
     document.body.append(badge);
     current.badge = badge;
   }
-  const count = current.badge.lastElementChild as HTMLElement;
-  count.hidden = Boolean(current.status);
-  count.style.display = current.status ? "none" : "";
-  count.textContent = String(current.suggestions.length);
-  count.style.background = current.suggestions.length ? "" : "#667085";
+  const dot = current.badge.lastElementChild as HTMLElement;
+  const hasMistakes = current.suggestions.length > 0;
+  dot.hidden = !hasMistakes;
+  dot.style.display = hasMistakes ? "" : "none";
   const label = current.status ? `Gramilk: ${current.status}` : `Gramilk: ${current.suggestions.length} writing suggestions`;
   current.badge.setAttribute("aria-label", label);
   current.badge.title = label;
@@ -214,7 +214,6 @@ function closePanel(current: EditorState, returnFocus = false): void {
   current.panel?.remove();
   current.panel = undefined;
   current.settingsOpen = false;
-  current.suppressAutoOpen = true;
   if (returnFocus) current.badge?.focus({ preventScroll: true });
 }
 
@@ -632,7 +631,6 @@ function keepManualCorrection(current: EditorState, value: string): boolean {
   if (edited === item.replacement) {
     recordWords(item.beforeEditing ?? item.original, item.replacement);
     advance(current, index, delta);
-    if (!current.panel?.isConnected) renderPanel(current);
     return true;
   }
   for (let i = index + 1; i < current.suggestions.length; i++) {
@@ -693,7 +691,6 @@ function check(editor: SupportedEditor, retry = false): void {
     }
     current.status = undefined;
     updateUi(current);
-    if (current.suggestions.length && !current.panel?.isConnected && !current.suppressAutoOpen) renderPanel(current);
   }).catch(() => failed("Reload this tab after updating the extension, then try again."));
 }
 function track(editor: SupportedEditor): EditorState {
@@ -714,7 +711,6 @@ function schedule(editor: SupportedEditor): void {
   if (keepManualCorrection(current, snapshot)) return;
   current.snapshot = "";
   current.request++;
-  current.suppressAutoOpen = false;
   current.suggestions = [];
   current.error = false;
   current.status = snapshot.trim() ? "Waiting to check your writing…" : "Start typing to check your writing.";
@@ -796,15 +792,6 @@ document.addEventListener("dblclick", (event) => {
     showWritingTool(current, "Definition & synonyms", selection, "definition");
   }
 }, true);
-document.addEventListener("click", (event) => {
-  const current = state;
-  if (!current || !current.editor.contains(event.target as Node)) return;
-  const hit = inlineHits.find(({ rect }) => event.clientX >= rect.left && event.clientX <= rect.right &&
-    event.clientY >= rect.top && event.clientY <= rect.bottom + 2);
-  if (!hit) return;
-  current.selected = hit.index;
-  renderPanel(current);
-}, true);
 function reposition(): void {
   if (!state) return;
   const rect = state.editor.getBoundingClientRect();
@@ -821,13 +808,9 @@ function reposition(): void {
 }
 window.addEventListener("scroll", reposition, true);
 window.addEventListener("resize", reposition);
-document.addEventListener("pointerup", (event) => {
-  const current = state;
+document.addEventListener("pointerup", () => {
   window.requestAnimationFrame(() => {
     reposition();
-    if (!current || state !== current || siteChecksEnabled !== true || current.settingsOpen ||
-        !current.editor.contains(event.target as Node)) return;
-    if (writingOptions?.preferences.selectionTools && selectedText(current.editor).trim()) renderPanel(current);
   });
 });
 chrome.runtime.onMessage.addListener((message: { type: string }) => {
